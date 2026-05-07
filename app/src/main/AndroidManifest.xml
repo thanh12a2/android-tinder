@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature
+            android:name="android.hardware.camera"
+            android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.VIBRATE"/>
+
+    <application
+            android:name=".TCApplication"
+            android:allowBackup="true"
+            android:dataExtractionRules="@xml/data_extraction_rules"
+            android:fullBackupContent="@xml/backup_rules"
+            android:icon="@drawable/logo_app_launcher_icon"
+            android:label="@string/app_name"
+            android:roundIcon="@drawable/logo_app_launcher_icon"
+            android:supportsRtl="true"
+            android:usesCleartextTraffic="true"
+            android:theme="@style/Theme.BtlAndroidTinder">
+
+        <activity
+                android:name=".MainActivity"
+                android:exported="true"
+                android:label="LoveMatch"
+                android:windowSoftInputMode="adjustResize"
+                android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+                android:name=".ui.SingleChatScreen"
+                android:exported="false"
+                android:windowSoftInputMode="adjustResize"
+                android:theme="@style/Theme.BtlAndroidTinder" />
+
+        <activity
+                android:name=".ui.VideoCallScreen"
+                android:exported="false"
+                android:theme="@style/Theme.BtlAndroidTinder"
+                android:supportsPictureInPicture="true"
+                android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" />
+
+        <service
+                android:name=".messaging.TCFirebaseMessagingService"
+                android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- ✅ SỬA: Thêm android:resource cho icon -->
+        <meta-data
+                android:name="com.google.firebase.messaging.default_notification_icon"
+                android:resource="@drawable/logo_app_launcher_icon" />
+
+        <!-- ✅ SỬA: Kiểm tra xem file colors.xml có @color/purple_500 không -->
+        <!-- Nếu không có thì thay bằng màu khác hoặc xóa meta-data này -->
+        <!-- <meta-data
+            android:name="com.google.firebase.messaging.default_notification_color"
+            android:resource="@color/purple_500" /> -->
+
+        <!-- ✅ SỬA: Thêm android:value cho channel_id -->
+        <meta-data
+                android:name="com.google.firebase.messaging.default_notification_channel_id"
+                android:value="stream_chat_notifications" />
+    </application>
+</manifest>
